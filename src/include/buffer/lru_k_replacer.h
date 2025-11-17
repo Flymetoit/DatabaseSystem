@@ -1,6 +1,6 @@
 //===----------------------------------------------------------------------===//
 //
-//                         BusTub
+//                          BusTub
 //
 // lru_k_replacer.h
 //
@@ -134,11 +134,33 @@ class LRUKReplacer {
 
  private:
   // TODO(student): implement me! You can replace these member variables as you like.
-  // Remove maybe_unused if you start using them.
-  [[maybe_unused]] size_t current_timestamp_{0};
-  [[maybe_unused]] size_t curr_size_{0};
-  [[maybe_unused]] size_t replacer_size_;
-  [[maybe_unused]] size_t k_;
+  // Helper struct to store metadata for each frame
+  struct LRUKNode {
+    bool is_evictable_{false};
+    std::list<size_t> history_;  // List of access timestamps, newest at front
+  };
+
+  // Helper functions to manage eviction lists
+  void AddToHistoryList(frame_id_t frame_id);
+  void AddToCacheList(frame_id_t frame_id);
+  void RemoveFromHistoryList(frame_id_t frame_id);
+  void RemoveFromCacheList(frame_id_t frame_id);
+
+  // Map to store all frame metadata
+  std::unordered_map<frame_id_t, LRUKNode> node_store_;
+
+  // Lists for evictable frames
+  std::list<frame_id_t> history_list_;  // Frames with < k accesses (LRU order)
+  std::list<frame_id_t> cache_list_;    // Frames with >= k accesses
+
+  // Maps to find list iterators in O(1)
+  std::unordered_map<frame_id_t, std::list<frame_id_t>::iterator> history_list_map_;
+  std::unordered_map<frame_id_t, std::list<frame_id_t>::iterator> cache_list_map_;
+
+  size_t current_timestamp_{0};
+  size_t curr_size_{0};  // Number of evictable frames
+  size_t replacer_size_;
+  size_t k_;
   std::mutex latch_;
 };
 
