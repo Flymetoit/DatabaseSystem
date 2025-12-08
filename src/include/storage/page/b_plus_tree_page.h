@@ -41,35 +41,35 @@ enum class IndexPageType { INVALID_INDEX_PAGE = 0, LEAF_PAGE, INTERNAL_PAGE };
  * ----------------------------------------------------------------------------
  */
 class BPlusTreePage {
- public:
-  auto IsLeafPage() const -> bool;
-  auto IsRootPage() const -> bool;
-  void SetPageType(IndexPageType page_type);
+public:
+    auto IsLeafPage() const -> bool;
+    auto IsRootPage() const -> bool;
+    void SetPageType(IndexPageType page_type);
 
-  auto GetSize() const -> int;
-  void SetSize(int size);
-  void IncreaseSize(int amount);
+    auto GetSize() const -> int;
+    void SetSize(int size);
+    void IncreaseSize(int amount);
 
-  auto GetMaxSize() const -> int;
-  void SetMaxSize(int max_size);
-  auto GetMinSize() const -> int;
+    auto GetMaxSize() const -> int;
+    void SetMaxSize(int max_size);
+    auto GetMinSize() const -> int;
 
-  auto GetParentPageId() const -> page_id_t;
-  void SetParentPageId(page_id_t parent_page_id);
+    auto GetParentPageId() const -> page_id_t;
+    void SetParentPageId(page_id_t parent_page_id);
 
-  auto GetPageId() const -> page_id_t;
-  void SetPageId(page_id_t page_id);
+    auto GetPageId() const -> page_id_t;
+    void SetPageId(page_id_t page_id);
 
-  void SetLSN(lsn_t lsn = INVALID_LSN);
+    void SetLSN(lsn_t lsn = INVALID_LSN);
 
- private:
-  // member variable, attributes that both internal and leaf page share
-  IndexPageType page_type_ __attribute__((__unused__));
-  lsn_t lsn_ __attribute__((__unused__));
-  int size_ __attribute__((__unused__));
-  int max_size_ __attribute__((__unused__));
-  page_id_t parent_page_id_ __attribute__((__unused__));
-  page_id_t page_id_ __attribute__((__unused__));
+private:
+    // C++17标准属性，兼容所有编译器
+    [[maybe_unused]] IndexPageType page_type_;
+    [[maybe_unused]] lsn_t lsn_;
+    [[maybe_unused]] int size_;
+    [[maybe_unused]] int max_size_;
+    [[maybe_unused]] page_id_t parent_page_id_;
+    [[maybe_unused]] page_id_t page_id_;
 };
 
 }  // namespace bustub
